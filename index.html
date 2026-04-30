@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>آلة حاسبة</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #1a1a2e;
+      font-family: Arial;
+    }
+    .calculator {
+      background: #16213e;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 28px;
+      text-align: right;
+      background: #0f3460;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #e94560;
+      color: white;
+      transition: 0.2s;
+    }
+    button:hover { opacity: 0.8; }
+    .btn-num { background: #0f3460; }
+    .btn-eq  { background: #e94560; }
+    .btn-clr { background: #533483; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="screen" readonly placeholder="0">
+    <div class="buttons">
+      <button class="btn-clr" onclick="clearScreen()">C</button>
+      <button class="btn-num" onclick="addToScreen('(')">(</button>
+      <button class="btn-num" onclick="addToScreen(')')">)</button>
+      <button class="btn-num" onclick="addToScreen('/'">÷</button>
+
+      <button class="btn-num" onclick="addToScreen('7')">7</button>
+      <button class="btn-num" onclick="addToScreen('8')">8</button>
+      <button class="btn-num" onclick="addToScreen('9')">9</button>
+      <button class="btn-num" onclick="addToScreen('*')">×</button>
+
+      <button class="btn-num" onclick="addToScreen('4')">4</button>
+      <button class="btn-num" onclick="addToScreen('5')">5</button>
+      <button class="btn-num" onclick="addToScreen('6')">6</button>
+      <button class="btn-num" onclick="addToScreen('-')">−</button>
+
+      <button class="btn-num" onclick="addToScreen('1')">1</button>
+      <button class="btn-num" onclick="addToScreen('2')">2</button>
+      <button class="btn-num" onclick="addToScreen('3')">3</button>
+      <button class="btn-num" onclick="addToScreen('+')">+</button>
+
+      <button class="btn-num" onclick="addToScreen('0')">0</button>
+      <button class="btn-num" onclick="addToScreen('.')">.</button>
+      <button class="btn-clr" onclick="deleteLast()">⌫</button>
+      <button class="btn-eq"  onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    function addToScreen(value) {
+      document.getElementById('screen').value += value;
+    }
+    function clearScreen() {
+      document.getElementById('screen').value = '';
+    }
+    function deleteLast() {
+      let screen = document.getElementById('screen');
+      screen.value = screen.value.slice(0, -1);
+    }
+    function calculate() {
+      let screen = document.getElementById('screen');
+      try {
+        screen.value = eval(screen.value);
+      } catch {
+        screen.value = 'خطأ';
+      }
+    }
+  </script>
+</body>
+</html>
